@@ -3,6 +3,8 @@
 
 !/.gitignore
 !/README.md
+!/study-plan-winter.tex
+!/study-plan-winter.pdf
 
 !/scripts/**
 !/UVa_problems/*.accepted

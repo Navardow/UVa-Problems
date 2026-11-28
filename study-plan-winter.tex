@@ -1,0 +1,300 @@
+% Competitive Programming 3 (Halim & Halim) -- winter plan: finish the book (Ch. 2 -> Ch. 9)
+% Light sessions now (Nov 28 -- Dec 21, after school study), full pace over winter break (Dec 22 -- Jan 25).
+% Problem data comes from the book (CompetitiveProgramming3.pdf): starred = "must try" in CP3;
+% the key-concept notes paraphrase the book's own hint next to each problem.
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black}
+
+\newcommand{\cb}{$\square$}
+\newcommand{\donewhen}[1]{\newline\textbf{Done when:} #1}
+
+\tcbset{keybox/.style={colback=blue!3,colframe=blue!40!black,boxrule=0.5pt,arc=2pt,
+  fonttitle=\bfseries\small,left=5pt,right=5pt,top=3pt,bottom=3pt}}
+\newtcolorbox{key}[1]{keybox,title={#1}}
+\newtcolorbox{note}{colback=yellow!6,colframe=orange!70!black,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt}
+
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% problem-table row:  \pr{UVa}{Name}{Key concept}
+\newcommand{\pr}[3]{\cb & #1 & #2 & #3 \\}
+\newenvironment{probs}[1]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\small
+  \begin{longtable}{@{}c l p{4.1cm} p{10.2cm}@{}}\toprule & UVa & Problem & Key concept \\\midrule\endhead}
+  {\bottomrule\end{longtable}\normalsize}
+
+\title{Competitive Programming 3 --- Winter Plan\\[2pt]\large Finish the book: Chapter 2 $\to$ Chapter 9}
+\author{}
+\date{Light sessions now (Nov 28 -- Dec 21) $\cdot$ full pace over winter break (Dec 22 -- Jan 25)}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{Overview}
+\begin{note}
+\textbf{Where you are:} reading Chapter 2. You have 19 problems accepted, all in Chapters 1--2, including 8 of the 39 starred problems in Chapter 1 and 4 starred problems in Chapter 2 (10038, 10855, 10226, 12356).
+
+\textbf{What ``finished'' means here:} read every chapter (2--9) and solve the \textbf{82 must-do problems} below. CP3 marks 453 problems as ``must try'' ($\star$); doing all of them would take several hundred hours, so the must-do set is a curated subset that covers every technique in the book. Every must-do problem is a $\star$ problem.
+
+\textbf{Time budget:} about 1.75\,h/day for CP3 during the break (half of your 3--4\,h/day across both books), 6 days a week, so about 52\,h, plus about 5\,h of light sessions before the break. Plan on about 30--40 minutes per problem in Chapters 2--5 and up to 60 minutes in Chapter 8.
+
+\textbf{Each week, take one rest day of your choice} (Dec 25 and Jan 1 are natural ones). Sun Jan 25 is a buffer day.
+\end{note}
+
+\subsection*{How to work a problem}
+\begin{enumerate}[label=\arabic*.]
+\item Read the problem, then write down the \emph{key concept} you think it needs \emph{before} looking at the table below.
+\item Give it 30 minutes (60 in Chapter 8). If you're stuck, read the book's hint (the parenthetical next to the problem in the chapter's exercise list), then try again.
+\item Get Accepted, then add a one-line note in your repo saying which technique worked and what tripped you up. Mark the problem \checkmark\ in this plan.
+\item If you still don't have it after 90 minutes, mark it \textbf{?}, move on, and come back to it in the next buffer slot.
+\end{enumerate}
+
+% =====================================================================
+\section*{Schedule}
+\begin{center}\small
+\begin{longtable}{@{}p{2.6cm} p{12.6cm} c@{}}
+\toprule
+When & Read and solve & Done \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Phase A --- now, little by little} (30--45 min sessions after school study; pause during finals)}\\
+\midrule
+Nov 28 -- Dec 21 & \textbf{Finish 2.2--2.3} (linear and non-linear STL structures). Must-do: 00514, 11988, 10107, 11926, 10954, 11286 (6 problems). Read 2.4 if time allows. \donewhen{all 6 are accepted; you can say when to reach for \texttt{stack}, \texttt{list}, \texttt{priority\_queue}, \texttt{map}/\texttt{set}, \texttt{multiset}, and \texttt{bitset}.} & \cb \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Phase B --- winter break} (about 1.75\,h/day on CP3, 6 days/week)}\\
+\midrule
+W1: Dec 22--28 & \textbf{2.4} (Union-Find, Segment Tree, Fenwick Tree) and \textbf{3.1--3.4} (complete search, divide and conquer, greedy). 14 problems: 2.4 $\times$4, 3.2 $\times$5, 3.3 $\times$3, 3.4 $\times$2. \donewhen{all 14 are accepted; you can write Union-Find with path compression and a segment tree from memory; you can recognize ``binary search the answer''.} & \cb \\
+W2: Dec 29 -- Jan 4 & \textbf{3.5} (dynamic programming), \textbf{4.1--4.3} (graph traversal, MST). 15 problems: 3.5 $\times$7, 4.2 $\times$5, 4.3 $\times$3. \donewhen{all 15 are accepted; you can write coin change, LIS in $O(n\log k)$, and bitmask-DP TSP from memory; you can code DFS/BFS, toposort, bridges, SCC (Tarjan), and Kruskal without looking.} & \cb \\
+W3: Jan 5--11 & \textbf{4.4--4.7} (shortest paths, Floyd--Warshall, max flow, special graphs), \textbf{5.1--5.3} (ad hoc math, big integers). 14 problems: 4.4 $\times$4, 4.5 $\times$2, 4.6 $\times$2, 4.7 $\times$3, 5.2 $\times$2, 5.3 $\times$1. \donewhen{all 14 are accepted; Dijkstra, Bellman--Ford, Floyd--Warshall, and Edmonds--Karp are in your template library; you can explain when each shortest-path algorithm applies.} & \cb \\
+W4: Jan 12--18 & \textbf{5.4--5.8} (combinatorics, number theory, probability, cycle-finding, game theory), \textbf{6.1--6.4} (strings, string matching). 15 problems: 5.4 $\times$3, 5.5 $\times$5, 5.6--5.8 $\times$3, 6.3 $\times$2, 6.4 $\times$2. \donewhen{all 15 are accepted; your library has a sieve, extended Euclid, modular exponentiation, and KMP; you can derive the Catalan recurrence.} & \cb \\
+W5: Jan 19--25 & \textbf{6.5--6.6} (string DP, suffix arrays), \textbf{Ch.\,7} (geometry), \textbf{Ch.\,8} (advanced search and DP, problem decomposition), \textbf{Ch.\,9} (rare topics: read all, solve 5). 18 problems: 6.5--6.6 $\times$4, Ch.\,7 $\times$4, Ch.\,8 $\times$5, Ch.\,9 $\times$5. The Ch.\,9 problems are quick (about 15 min each). \donewhen{all 18 are accepted and every chapter has been read; your library has edit distance, LCS, a suffix array with LCP, convex hull, and point-to-segment distance.} & \cb \\
+\bottomrule
+\end{longtable}
+\end{center}
+\noindent\textbf{If you fall behind:} W4 and W5 are the heaviest weeks. First use your rest day or Jan 25. If that's not enough, move the Ch.\,9 problems and the last two Ch.\,8 problems to the stretch list. Keep reading every chapter.
+
+% =====================================================================
+\clearpage
+\section*{Key Ideas by Chapter}
+
+\begin{key}{Ch.\,2 Data Structures and Libraries}
+\begin{itemize}
+\item Linear structures: arrays and \texttt{vector}, \texttt{bitset}, \texttt{stack}, \texttt{queue}, \texttt{deque}, \texttt{list}. Sorting with \texttt{sort} plus a custom comparator, and \texttt{nth\_element}.
+\item Non-linear structures: \texttt{map}/\texttt{set} (balanced BST, $O(\log n)$), \texttt{multiset}, and \texttt{priority\_queue} (heap). Hash maps (\texttt{unordered\_map}) when ordering doesn't matter.
+\item Your own libraries: \textbf{Union-Find} (union by rank and path compression, $\approx O(1)$), \textbf{Segment Tree} (range query and point update in $O(\log n)$), and \textbf{Fenwick Tree} (prefix sums with point updates).
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,3 Problem-Solving Paradigms}
+\begin{itemize}
+\item \textbf{Complete search:} iterate over or backtrack through every candidate, and \emph{prune}. Check the input size first: about $10^8$ simple operations per second.
+\item \textbf{Divide and conquer:} binary search on sorted data, \emph{binary search the answer} (a monotone yes/no check plus simulation), and bisection on continuous functions.
+\item \textbf{Greedy:} sort, then take the locally best choice; you need an argument for why it's safe (exchange argument). Classics: interval covering and load balancing.
+\item \textbf{Dynamic programming:} define the state, write the transition, then memoize (top-down) or fill a table (bottom-up). Classics: max subarray and subrectangle, LIS, 0-1 knapsack and subset sum, coin change, TSP over bitmasks.
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,4 Graph}
+\begin{itemize}
+\item DFS and BFS: connected components, flood fill, toposort, bipartite check, bridges and articulation points, SCCs (Tarjan or Kosaraju).
+\item MST: Kruskal (sort the edges and use Union-Find) or Prim. Variants: minimax paths, minimum spanning forests, second-best MST.
+\item Shortest paths: BFS (unweighted), Dijkstra (non-negative weights), Bellman--Ford (negative weights and cycle detection), Floyd--Warshall (all pairs, $V\le400$).
+\item Max flow: Edmonds--Karp; min cut equals max flow; vertex capacities are handled by splitting each vertex in two.
+\item Special graphs: DAG (DP on toposort order, longest path), Euler tour (Hierholzer), bipartite matching.
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,5 Mathematics}
+\begin{itemize}
+\item Ad hoc math, closed forms, and big integers (Java \texttt{BigInteger}, or your own C++ string arithmetic).
+\item Combinatorics: binomial coefficients, Catalan numbers, Fibonacci numbers, recurrences.
+\item Number theory: sieve of Eratosthenes, prime factorization, GCD/LCM, extended Euclid, modular exponentiation, Euler's phi, divisor counts.
+\item Probability by counting cases; Floyd's cycle-finding; game theory (minimax, win/lose states, Nim).
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,6 String Processing}
+\begin{itemize}
+\item Parsing and ad hoc string handling (\texttt{getline}, \texttt{stringstream}, \texttt{sscanf}).
+\item String matching: KMP in $O(n+m)$, and 2D grid matching.
+\item String DP: edit distance, LCS, palindrome DPs.
+\item Suffix trie, suffix tree, suffix array ($O(n\log n)$ construction plus the LCP array): longest repeated substring, longest common substring.
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,7 (Computational) Geometry}
+\begin{itemize}
+\item Points, lines, and vectors: dot and cross products, CCW test, distance to a line or segment. Use \texttt{EPS} for floating-point comparisons.
+\item Circles and triangles: Heron's formula, incircle $r=A/s$, circumcircle $R=abc/4A$.
+\item Polygons: perimeter, area (shoelace), point in polygon, convex hull (Andrew's monotone chain or Graham scan).
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,8 More Advanced Topics}
+\begin{itemize}
+\item Advanced search: bitmask backtracking, meet in the middle, A* and IDA*.
+\item Advanced DP: bitmask DP, DP on trees, smarter state representations.
+\item Problem decomposition: combine two techniques, such as binary search plus greedy, SCC condensation plus DAG DP, or complete search plus math.
+\end{itemize}
+\end{key}
+
+\begin{key}{Ch.\,9 Rare Topics}
+Read all 34 short sections; each is one technique. Know they exist so you recognize them in a contest: closest pair, matrix power, LCA, Josephus, Hopcroft--Karp, min-cost flow, Gaussian elimination, sliding window, and more.
+\end{key}
+
+% =====================================================================
+\clearpage
+\section*{Must-Do Problems with Key Concepts}
+All 82 are $\star$ (must-try) problems in CP3, grouped by the section where the book lists them.
+
+\begin{probs}{Ch.\,2 --- Data Structures and Libraries (10)}
+\multicolumn{4}{@{}l}{\emph{2.2 Linear DS with built-in libraries} (Phase A)}\\
+\pr{00514}{Rails}{\textbf{Stack simulation.} Push incoming coaches in order; pop whenever the top matches the next required coach. If the stack can't produce the order, answer ``No''.}
+\pr{11988}{Broken Keyboard}{\textbf{Linked list with a cursor.} `[' jumps to the front and `]' to the end; insert in $O(1)$ with \texttt{std::list} and an iterator. A rare case where a linked list is the right tool.}
+\pr{10107}{What is the Median?}{\textbf{Dynamic median.} Calling \texttt{nth\_element} each time passes; the elegant version uses two heaps (max-heap for the lower half, min-heap for the upper half).}
+\pr{11926}{Multitasking}{\textbf{Bitset as a timeline.} Mark every minute (up to $10^6$) that each one-time or repeating task occupies; a conflict is a minute that's already set.}
+\multicolumn{4}{@{}l}{\emph{2.3 Non-linear DS with built-in libraries} (Phase A)}\\
+\pr{10954}{Add All}{\textbf{Greedy with a priority queue} (Huffman-style): always add the two smallest numbers and push their sum back.}
+\pr{11286}{Conformity}{\textbf{Map as a frequency counter.} Sort each student's 5 courses to get a canonical key; count keys; output how many students chose a most popular combination.}
+\multicolumn{4}{@{}l}{\emph{2.4 Data structures with our own libraries} (W1)}\\
+\pr{00599}{The Forrest for the Trees}{\textbf{Forest counting:} in a forest, components $=V-E$. Count acorns (isolated vertices) separately with a bitset of letters that appear in edges.}
+\pr{00793}{Network Connections}{\textbf{Union-Find} basics: \texttt{c a b} is a union and \texttt{q a b} checks \texttt{find(a)==find(b)}; count successful and unsuccessful queries.}
+\pr{11235}{Frequent Values}{\textbf{RMQ on run-length encoding.} Compress the sorted array into runs; answer each query from the partial runs at the ends plus a Segment Tree or sparse table maximum over the full runs in the middle.}
+\pr{12532}{Interval Product}{\textbf{Segment/Fenwick tree with a clever value:} store only the sign ($-1,0,+1$) of each element; point updates and range sign-products.}
+\end{probs}
+
+\begin{probs}{Ch.\,3 --- Problem-Solving Paradigms (17)}
+\multicolumn{4}{@{}l}{\emph{3.2 Complete search} (W1)}\\
+\pr{00524}{Prime Ring Problem}{\textbf{Recursive backtracking with pruning:} place numbers one at a time; prune when an adjacent sum isn't prime (precompute primes $\le 32$).}
+\pr{11085}{Back to the 8-Queens}{\textbf{Backtracking plus precalculation:} generate all 92 solutions once; for each input, find the minimum number of queen moves to reach any of them.}
+\pr{10487}{Closest Sums}{\textbf{Brute-force pairs:} all $O(n^2)$ pair sums (sorting helps), then for each query pick the closest sum.}
+\pr{11565}{Simple Equations}{\textbf{Iterative complete search:} three nested loops over $x,y,z$ with bounds from the constraints, pruned early.}
+\pr{12455}{Bars}{\textbf{Subset sum by bitmask enumeration:} with at most 20 bars, try all $2^n$ subsets.}
+\multicolumn{4}{@{}l}{\emph{3.3 Divide and conquer} (W1)}\\
+\pr{10341}{Solve It}{\textbf{Bisection} on a monotone function over $[0,1]$; about 100 iterations is enough precision.}
+\pr{11413}{Fill the Containers}{\textbf{Binary search the answer:} guess a capacity, greedily check whether $m$ containers suffice, then shrink or grow the guess.}
+\pr{12032}{The Monkey and the Oiled Bamboo}{\textbf{Binary search the answer plus simulation:} the smallest initial strength $k$ that survives every rung.}
+\multicolumn{4}{@{}l}{\emph{3.4 Greedy} (W1)}\\
+\pr{11292}{Dragon of Loowater}{\textbf{Sort both lists, then greedy matching:} each head gets the cheapest knight tall enough to cut it.}
+\pr{11389}{The Bus Driver Problem}{\textbf{Greedy load balancing:} sort morning routes ascending and evening routes descending, then pair them up to minimize overtime.}
+\multicolumn{4}{@{}l}{\emph{3.5 Dynamic programming} (W2)}\\
+\pr{00108}{Maximum Sum}{\textbf{Max subrectangle:} 2D prefix sums, or Kadane's algorithm on compressed rows in $O(n^3)$.}
+\pr{00357}{Let Me Count The Ways}{\textbf{Coin-change counting DP} (number of ways, not minimum coins); use \texttt{long long}.}
+\pr{00481}{What Goes Up?}{\textbf{LIS in $O(n\log k)$} with reconstruction of the actual sequence (keep predecessor indices).}
+\pr{10306}{e-Coins}{\textbf{Coin change in two dimensions:} the state is (conventional value, InfoTechnological value); minimize coins subject to $x^2+y^2=S^2$.}
+\pr{10616}{Divisible Group Sum}{\textbf{Knapsack-style DP} over (index, items taken, sum mod $D$); take care with negative inputs and the mod.}
+\pr{11456}{Trainsorting}{\textbf{LIS + LDS combined:} the answer is $\max_i\big(\text{LIS}(i)+\text{LDS}(i)-1\big)$, counting from position $i$ onward.}
+\pr{10496}{Collecting Beepers}{\textbf{TSP with bitmask DP} (at most 11 points): state (current position, visited mask).}
+\end{probs}
+
+\begin{probs}{Ch.\,4 --- Graph (19)}
+\multicolumn{4}{@{}l}{\emph{4.2 Graph traversal} (W2)}\\
+\pr{11094}{Continents}{\textbf{Flood fill} (DFS) on a grid that \emph{wraps around} horizontally; skip the king's own continent.}
+\pr{10305}{Ordering Tasks}{\textbf{Topological sort} (DFS post-order, or Kahn's algorithm).}
+\pr{10004}{Bicoloring}{\textbf{Bipartite check:} BFS 2-coloring; a conflict means the graph isn't bicolorable.}
+\pr{00796}{Critical Links}{\textbf{Bridges} with Tarjan's \texttt{dfs\_num}/\texttt{dfs\_low}; edge $(u,v)$ is a bridge if \texttt{dfs\_low[v] > dfs\_num[u]}.}
+\pr{11838}{Come and Go}{\textbf{Strong connectivity:} run Tarjan's SCC algorithm and check whether there is exactly 1 SCC.}
+\multicolumn{4}{@{}l}{\emph{4.3 Minimum spanning tree} (W2)}\\
+\pr{11631}{Dark Roads}{\textbf{Kruskal:} the answer is the total weight minus the MST weight.}
+\pr{10048}{Audiophobia}{\textbf{Minimax path:} the answer is the maximum edge on the MST path between the two crossings (or a Floyd--Warshall variant).}
+\pr{10369}{Arctic Networks}{\textbf{Minimum spanning forest:} run Kruskal until $S$ components remain; the answer is the last edge added.}
+\multicolumn{4}{@{}l}{\emph{4.4 Single-source shortest paths} (W3)}\\
+\pr{10986}{Sending email}{\textbf{Dijkstra} with a priority queue on a weighted undirected graph.}
+\pr{00558}{Wormholes}{\textbf{Bellman--Ford negative-cycle detection.}}
+\pr{00429}{Word Transformation}{\textbf{BFS on an implicit graph:} words are vertices, and two words are adjacent if they differ in exactly one letter.}
+\pr{12160}{Unlock the Lock}{\textbf{BFS on a state space:} states 0000--9999, with an edge for each allowed button.}
+\multicolumn{4}{@{}l}{\emph{4.5 All-pairs shortest paths} (W3)}\\
+\pr{00104}{Arbitrage}{\textbf{Floyd--Warshall variant:} multiply exchange rates, add path length as a third dimension, and reconstruct the shortest profitable cycle.}
+\pr{11463}{Commandos}{\textbf{APSP, then combine:} $\max_i\big(d[s][i]+d[i][t]\big)$.}
+\multicolumn{4}{@{}l}{\emph{4.6 Network flow} (W3)}\\
+\pr{00820}{Internet Bandwidth}{\textbf{Max flow} (Edmonds--Karp) on undirected edges; add capacities for parallel edges.}
+\pr{11506}{Angry Programmer}{\textbf{Min cut with vertex capacities:} split each vertex into in and out vertices joined by an edge with the vertex's cost.}
+\multicolumn{4}{@{}l}{\emph{4.7 Special graphs} (W3)}\\
+\pr{00452}{Project Scheduling}{\textbf{Longest path on a DAG} (PERT): DP in topological order.}
+\pr{10054}{The Necklace}{\textbf{Euler tour:} check that all degrees are even and the graph is connected, then print the tour with Hierholzer's algorithm.}
+\pr{10285}{Longest Run on a Snowboard}{\textbf{Longest path on an implicit DAG} (grid, strictly decreasing heights): memoized DFS.}
+\end{probs}
+
+\begin{probs}{Ch.\,5 --- Mathematics (14)}
+\multicolumn{4}{@{}l}{\emph{5.2 Ad hoc mathematics; 5.3 big integers} (W3)}\\
+\pr{00443}{Humble Numbers}{\textbf{Generate and sort:} every $2^a3^b5^c7^d\le2\cdot10^9$; watch the ordinal suffixes (11th, 12th, 13th).}
+\pr{11231}{Black and White Painting}{\textbf{Closed-form counting:} derive an $O(1)$ formula for valid $8\times8$ placements.}
+\pr{10523}{Very Easy}{\textbf{Big integers:} $\sum_{i=1}^Ni\,A^i$ with BigInteger addition, multiplication, and powers.}
+\multicolumn{4}{@{}l}{\emph{5.4 Combinatorics} (W4)}\\
+\pr{00991}{Safe Salutations}{\textbf{Catalan numbers:} non-crossing handshakes.}
+\pr{10219}{Find the Ways}{\textbf{Digits of $\binom nk$} without a bigint: $\lfloor\log_{10}\binom nk\rfloor+1$ via a sum of logarithms.}
+\pr{11401}{Triangle Counting}{\textbf{Find the pattern or recurrence:} count triangles with distinct sides $\le n$; precompute the answers.}
+\multicolumn{4}{@{}l}{\emph{5.5 Number theory} (W4)}\\
+\pr{00374}{Big Mod}{\textbf{Modular exponentiation} by repeated squaring.}
+\pr{10104}{Euclid Problem}{\textbf{Extended Euclid:} find $x,y$ with $ax+by=\gcd(a,b)$.}
+\pr{00583}{Prime Factors}{\textbf{Prime factorization} by trial division using sieved primes up to $\sqrt n$; handle negative numbers.}
+\pr{10110}{Light, more light}{\textbf{Divisor-count parity:} the light ends on $\iff n$ is a perfect square.}
+\pr{10140}{Prime Distance}{\textbf{Segmented sieve} over $[L,U]$ (width $\le10^6$), then scan neighboring primes.}
+\multicolumn{4}{@{}l}{\emph{5.6 probability, 5.7 cycle-finding, 5.8 game theory} (W4)}\\
+\pr{10491}{Cows and Cars}{\textbf{Probability by cases} (a generalized Monty Hall problem).}
+\pr{00350}{Pseudo-Random Numbers}{\textbf{Cycle-finding:} Floyd's tortoise and hare (or a visited map) gives the cycle length $\lambda$.}
+\pr{10111}{Find the Winning Move}{\textbf{Minimax game tree} on $4\times4$ tic-tac-toe with memoization of board states.}
+\end{probs}
+
+\begin{probs}{Ch.\,6 --- String Processing (8)}
+\multicolumn{4}{@{}l}{\emph{6.3 Ad hoc strings; 6.4 string matching} (W4)}\\
+\pr{10878}{Decode the Tape}{\textbf{Decoding:} read the tape's hole pattern as bits, then convert binary to a character.}
+\pr{11878}{Homework Checker}{\textbf{Expression parsing} with \texttt{sscanf} (\texttt{a+b=c}, with \texttt{?} for unknown answers).}
+\pr{10010}{Where's Waldorf?}{\textbf{2D string matching} in all 8 directions, case-insensitive.}
+\pr{10298}{Power Strings}{\textbf{Periodicity:} the KMP failure function gives the period $n-\pi[n-1]$ (or find $s$ inside $s+s$).}
+\multicolumn{4}{@{}l}{\emph{6.5 String DP; 6.6 suffix arrays} (W5)}\\
+\pr{00526}{Edit Distance}{\textbf{Edit-distance DP} with \emph{reconstruction} of the insert, delete, and replace operations.}
+\pr{10192}{Vacation}{\textbf{LCS DP.}}
+\pr{11151}{Longest Palindrome}{\textbf{Longest palindromic subsequence:} interval DP on $[i,j]$.}
+\pr{11512}{GATTACA}{\textbf{Suffix array plus LCP:} the longest repeated substring is the maximum LCP; also count its occurrences.}
+\end{probs}
+
+\begin{probs}{Ch.\,7 --- Geometry (4), Ch.\,8 --- Advanced (5), Ch.\,9 --- Rare topics (5)}
+\multicolumn{4}{@{}l}{\emph{Ch.\,7 Geometry} (W5)}\\
+\pr{10589}{Area}{\textbf{Point-in-circle tests:} a point counts if it's inside all 4 quarter-circles; answer from the ratio.}
+\pr{11152}{Colourful Flowers}{\textbf{Triangle formulas:} Heron's area, incircle $r=A/s$, circumcircle $R=abc/(4A)$.}
+\pr{10263}{Railway}{\textbf{Point-to-segment distance} (projection clamped to the segment), minimized over a polyline.}
+\pr{10652}{Board Wrapping}{\textbf{Convex hull plus area:} rotate and translate each board to its 4 corners, take the hull, and compare areas.}
+\multicolumn{4}{@{}l}{\emph{Ch.\,8 More advanced topics} (W5)}\\
+\pr{10309}{Turn the Lights Off}{\textbf{Smart brute force:} try all $2^{10}$ first-row presses; every later row is forced. Bitmasks.}
+\pr{11195}{Another n-Queen Problem}{\textbf{Bitmask backtracking:} row, diagonal, and anti-diagonal masks, plus blocked cells.}
+\pr{10911}{Forming Quiz Teams}{\textbf{Bitmask DP for perfect matching:} pair the lowest unmatched student with each partner.}
+\pr{11324}{The Largest Clique}{\textbf{Decomposition:} condense the SCCs into a DAG, then find the longest weighted path in the DAG.}
+\pr{11516}{WiFi}{\textbf{Binary search the answer plus greedy placement} of access points.}
+\multicolumn{4}{@{}l}{\emph{Ch.\,9 Rare topics} (W5; quick)}\\
+\pr{00673}{Parentheses Balance}{\textbf{Bracket matching} with a stack (9.4).}
+\pr{10245}{The Closest Pair Problem}{\textbf{Closest pair:} divide and conquer in $O(n\log n)$, or sort plus sweep (9.6).}
+\pr{00348}{Optimal Array Multiplication}{\textbf{Matrix-chain interval DP} with parenthesization output (9.20).}
+\pr{00439}{Knight Moves}{\textbf{BFS on a chessboard}, one BFS per query (9.16).}
+\pr{10327}{Flip Sort}{\textbf{Inversion count} $=$ number of adjacent swaps; $O(n^2)$ is fine (9.14).}
+\end{probs}
+
+% =====================================================================
+\section*{Stretch Lists}
+\subsection*{Priority stretch (18 $\star$ problems, in order, if you get ahead)}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+Ch.\,2 & 11849 CD (set or hashing), 11136 Hoax or what (multiset), 11503 Virtual Friends (Union-Find with sizes) \\
+Ch.\,3 & 00441 Lotto (6 nested loops), 11057 Exact Sum (sort plus binary search), 12405 Scarecrow (interval covering), 10943 How do you add? (counting DP) \\
+Ch.\,4 & 11504 Dominos (SCCs with in-degree 0), 00821 Page Hopping (Floyd--Warshall average) \\
+Ch.\,5 & 10346 Peter's Smoke (simulation), 10814 Simplifying Fractions (BigInteger gcd) \\
+Ch.\,6 & 00494 Kindergarten Counting Game (tokenizing), 00760 DNA Sequencing (suffix array: longest common substring) \\
+Ch.\,7 & 01111 Trash Removal (convex hull width) \\
+Ch.\,8 & 11212 Editing a Book (meet in the middle / IDA*), 10717 Mint (complete search plus LCM), 01220 Party at Hali-Bula (tree DP for maximum independent set), 10891 Game of Sum (interval game DP) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Everything else}
+The book lists the remaining $\star$ problems in each chapter's exercise sections. Counts left after the must-do and priority lists: Ch.\,1: 31, Ch.\,2: 20, Ch.\,3: 39, Ch.\,4: 48, Ch.\,5: 83, Ch.\,6: 32, Ch.\,7: 13, Ch.\,8: 33, Ch.\,9: 42. For Chapter 1 warm-ups, start with your unfinished attempts: 11727 Cost Cutting, 10114 Loansome Car Buyer, 00278 Chess.
+
+\end{document}
